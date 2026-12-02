@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+!.env.example
+**/*.local
+**/node_modules
+**/dist
+docs
+web
+tests
+*.log
+pocketbase/pocketbase
+pocketbase/pb_data*
+pocketbase/pb_public
