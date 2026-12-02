@@ -74,8 +74,6 @@ aniž by pekárna měnila to, co už používá.
 - Pokladna je zdroj pravdy pro název a cenu — pojistka objednávek: zákazník objedná za cenu,
   kterou pokladna namarkuje, a neobjedná, co se přestalo prodávat. Nová položka z pokladny čeká
   v adminu na rozhodnutí „Zobrazit na webu“ / „Nezobrazovat“.
-- Když se potvrzovací e-mail nepodaří odeslat, objednávka platí dál — zákazník ji má potvrzenou
-  i na obrazovce.
 
 ## Architektura a rozhodnutí
 
