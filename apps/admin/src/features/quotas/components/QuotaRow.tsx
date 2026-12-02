@@ -11,7 +11,7 @@ const preorderLabel = (name: string) => `${name} na objednávky`;
 
 const counterLabel = (name: string) => `${name} na pult`;
 
-const WHOLE_NUMBER_ERROR = 'Zadejte 0 nebo víc.';
+const WHOLE_NUMBER_ERROR = 'Jen celé číslo.';
 
 /** Ordered and remaining pieces; with nothing ordered yet the narrow layout leaves them out. */
 const statusCell = (ordered: number) =>
@@ -36,10 +36,11 @@ export const QuotaRow = ({ product, ordered, input, onChange, fields, isLast }: 
    const counterId = `counter-${product.productId}`;
    const preorderLimit = Number(input.preorder) || 0;
    const remaining = Math.max(0, preorderLimit - (ordered ?? 0));
-   const belowOrderedError =
-      ordered === undefined ? WHOLE_NUMBER_ERROR : `Nejméně ${ordered}, tolik je už objednáno.`;
-   // A text input has no `min`, so the constraint is a custom validity.
-   const isBelowOrdered = ordered !== undefined && input.preorder !== '' && preorderLimit < ordered;
+   // A text input has no `min`, so the constraint is a custom validity. Text that is not a
+   // number fails the pattern instead and gets the whole-number message.
+   const isBelowOrdered =
+      ordered !== undefined && /^\d+$/.test(input.preorder) && preorderLimit < ordered;
+   const preorderError = isBelowOrdered ? `Objednáno už ${ordered} ks.` : WHOLE_NUMBER_ERROR;
 
    return (
       <tr class={cn('table__row', isLast && 'table__row--last')}>
@@ -49,9 +50,7 @@ export const QuotaRow = ({ product, ordered, input, onChange, fields, isLast }: 
          </td>
          <td class="table__cell table__cell--num">
             <input
-               ref={(element) =>
-                  element?.setCustomValidity(isBelowOrdered ? belowOrderedError : '')
-               }
+               ref={(element) => element?.setCustomValidity(isBelowOrdered ? preorderError : '')}
                id={preorderId}
                class="input input--qty table__input"
                type="text"
@@ -65,7 +64,7 @@ export const QuotaRow = ({ product, ordered, input, onChange, fields, isLast }: 
                      : 'Kusy na objednávky nejde snížit pod už objednané.'
                }
                aria-label={preorderLabel(product.name)}
-               data-error={belowOrderedError}
+               data-error={preorderError}
                {...fields.describe(preorderId)}
                value={input.preorder}
                onInput={(event) => onChange({ preorder: event.currentTarget.value })}

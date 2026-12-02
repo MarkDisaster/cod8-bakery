@@ -138,7 +138,7 @@ export const ItemRow = ({
                      required
                      value={item.cena}
                      aria-label={rowControlLabel(label, 'Cena')}
-                     data-error="Vyplňte cenu, 0 Kč nebo víc."
+                     data-error="Vyplňte cenu celým číslem."
                      {...fields.describe(priceId)}
                      onInput={(event) => {
                         const { value } = event.currentTarget;

@@ -547,6 +547,12 @@ h3 {
    text-align: left;
    white-space: normal;
 }
+.table__row:has(.table__input) > .table__cell {
+   vertical-align: baseline;
+}
+.table__cell--num > .field-error {
+   text-align: right;
+}
 .field {
    display: flex;
    flex-direction: column;
@@ -1305,6 +1311,9 @@ h3 {
       width: auto;
       text-align: left;
    }
+   .table--stack .table__cell--num > .field-error {
+      text-align: left;
+   }
    .table--stack .table__group-heading {
       display: block;
       padding: var(--space-8);
@@ -1335,6 +1344,7 @@ h3 {
       align-items: center;
    }
    .table--quotas .table__row {
+      align-items: baseline;
       row-gap: var(--space-4);
       padding: var(--space-8) 0;
    }
@@ -1385,6 +1395,9 @@ h3 {
    }
    .table--quotas .table__input {
       width: 100%;
+      text-align: center;
+   }
+   .table--quotas .table__cell--num > .field-error {
       text-align: center;
    }
 
