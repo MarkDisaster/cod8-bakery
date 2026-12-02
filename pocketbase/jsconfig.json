@@ -1,0 +1,19 @@
+{
+   // Only files with `// @ts-check` are checked; the PocketBase runtime types come from their
+   // `/// <reference path=".../pb_data/types.d.ts" />` line.
+   "compilerOptions": {
+      "target": "ES2022",
+      "module": "NodeNext",
+      "moduleResolution": "NodeNext",
+      "lib": ["ES2022"],
+      "types": [],
+      "allowJs": true,
+      "checkJs": false,
+      "strict": false,
+      "strictNullChecks": true,
+      "strictFunctionTypes": true,
+      "skipLibCheck": true,
+      "noEmit": true
+   },
+   "include": ["pb_hooks/**/*.js", "pb_migrations/**/*.js"]
+}
