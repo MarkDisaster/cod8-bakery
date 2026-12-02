@@ -1,0 +1,459 @@
+:root {
+   --po-error: oklch(43.4% 0.143 25.4);
+   --po-error-muted: color-mix(in oklab, var(--po-error) 10%, var(--bg));
+   --po-field: oklch(100% 0 0);
+   --po-shadow: oklch(0% 0 0 / 0.3);
+   --po-backdrop: oklch(0% 0 0 / 0.45);
+   --po-radius-sm: 0.125rem;
+   --po-radius-md: 0.25rem;
+   --po-step-icon-size: 1.15rem;
+}
+
+.po-day-picker {
+   margin: 0 0 clamp(2rem, 4vw, 3rem);
+   text-align: center;
+}
+.po-days {
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: center;
+   gap: 0.5rem;
+}
+.po-day {
+   font: 500 var(--t-sm)/1.2 var(--font-body);
+   padding: 0.65rem 1.1rem;
+   border-radius: var(--po-radius-sm);
+   cursor: pointer;
+   border: 1px solid var(--border);
+   background: var(--bg);
+   color: var(--text);
+   transition:
+      background 0.2s var(--ease),
+      color 0.2s var(--ease),
+      border-color 0.2s var(--ease);
+}
+.po-day:hover {
+   border-color: var(--primary);
+}
+.po-day[aria-pressed='true'] {
+   background: var(--primary);
+   border-color: var(--primary);
+   color: var(--bg-dark);
+}
+.po-day__detail {
+   opacity: 0.85;
+   font-weight: 400;
+}
+.po-hint {
+   font-size: var(--t-xs);
+   color: var(--muted);
+   margin-top: 0.8rem;
+   font-style: italic;
+}
+.po-hint--error {
+   color: var(--po-error);
+   font-style: normal;
+}
+.po-retry {
+   margin-top: 0.5rem;
+   padding: 0.65rem 1.1rem;
+   border: 1px solid var(--po-error);
+   border-radius: var(--po-radius-sm);
+   background: transparent;
+   color: var(--po-error);
+   font: 600 var(--t-sm)/1.2 var(--font-body);
+   cursor: pointer;
+}
+
+.po-mount {
+   display: contents;
+}
+
+.po-ordering .menu-item {
+   align-items: center;
+}
+.po-controls {
+   display: flex;
+   align-items: center;
+   gap: 0.4rem;
+   flex-shrink: 0;
+   margin-left: 0.35rem;
+}
+.po-controls__step {
+   width: 2.125rem;
+   height: 2.125rem;
+   border-radius: 50%;
+   border: 0;
+   cursor: pointer;
+   display: inline-grid;
+   place-items: center;
+   font-size: var(--po-step-icon-size);
+   line-height: 1;
+   background: color-mix(in oklab, var(--primary) 18%, transparent);
+   color: var(--primary-deep);
+   transition:
+      transform 0.15s var(--spring),
+      background 0.2s var(--ease);
+}
+.po-controls__step:hover:not(:disabled) {
+   background: color-mix(in oklab, var(--primary) 32%, transparent);
+}
+.po-controls__step:active:not(:disabled) {
+   transform: scale(0.92);
+}
+.po-controls__step:disabled {
+   opacity: 0.35;
+   cursor: default;
+}
+.po-controls [hidden] {
+   display: none;
+}
+.po-controls--active .po-controls__step {
+   background: var(--bg-dark);
+   color: var(--bg);
+}
+.po-controls--active .po-controls__step:hover:not(:disabled) {
+   background: color-mix(in oklab, var(--bg-dark) 82%, var(--bg));
+}
+.po-controls__quantity {
+   min-width: 1.4em;
+   text-align: center;
+   font-weight: 600;
+   font-variant-numeric: tabular-nums;
+}
+.po-controls__sold-out {
+   font-size: var(--t-xs);
+   font-weight: 500;
+   color: var(--muted);
+   background: color-mix(in oklab, var(--text) 6%, transparent);
+   border-radius: var(--po-radius-sm);
+   padding: 0.3rem 0.55rem;
+   white-space: nowrap;
+}
+.po-unavailable-row .menu-item-name,
+.po-unavailable-row .menu-price {
+   opacity: 0.55;
+}
+
+.po-cart {
+   position: fixed;
+   z-index: 60;
+   left: 50%;
+   bottom: max(1rem, env(safe-area-inset-bottom));
+   transform: translate(-50%, 140%);
+   transition: transform 0.35s var(--spring);
+   display: flex;
+   align-items: center;
+   gap: 1rem;
+   background: var(--bg-dark);
+   color: var(--bg);
+   border-radius: var(--po-radius-md);
+   padding: 0.5rem 0.5rem 0.5rem 1.4rem;
+   box-shadow: 0 10px 30px var(--po-shadow);
+   width: max-content;
+   max-width: calc(100% - 2rem);
+}
+.po-cart--visible {
+   transform: translate(-50%, 0);
+}
+.po-cart__summary {
+   font-size: var(--t-sm);
+   white-space: nowrap;
+}
+
+.po-button {
+   border: 0;
+   cursor: pointer;
+   border-radius: var(--po-radius-sm);
+   padding: 0.8rem 1.3rem;
+   font: 600 var(--t-sm)/1 var(--font-body);
+   background: var(--primary);
+   color: var(--bg-dark);
+   white-space: nowrap;
+}
+.po-button:hover:not(:disabled) {
+   background: color-mix(in oklab, var(--primary) 85%, var(--bg-dark));
+}
+.po-button:disabled {
+   opacity: 0.6;
+   cursor: default;
+}
+.po-button--dark {
+   background: var(--bg-dark);
+   color: var(--bg);
+}
+.po-button--dark:hover:not(:disabled) {
+   background: color-mix(in oklab, var(--bg-dark) 82%, var(--bg));
+}
+.po-button--wide {
+   width: 100%;
+   padding: 1rem;
+   font-size: var(--t-base);
+   margin-top: 0.3rem;
+}
+
+.po-dialog:focus,
+.po-dialog__title:focus {
+   outline: none;
+}
+.po-dialog {
+   margin: auto;
+   border: 1px solid var(--border);
+   border-radius: var(--po-radius-md);
+   padding: 0;
+   width: min(32.5rem, calc(100% - 1.5rem));
+   max-height: calc(100% - 1.5rem);
+   background: var(--bg);
+   color: var(--text);
+   box-shadow: 0 30px 80px var(--po-shadow);
+}
+.po-dialog::backdrop {
+   background: var(--po-backdrop);
+   backdrop-filter: blur(2px);
+}
+.po-dialog__body {
+   padding: clamp(1.4rem, 4vw, 2.2rem);
+   position: relative;
+}
+.po-dialog__title {
+   font: 800 clamp(1.5rem, 4vw, 2rem)/1.15 var(--font-display);
+   margin: 0 2.5rem 0.35rem 0;
+}
+.po-close {
+   position: absolute;
+   top: 0.8rem;
+   right: 0.8rem;
+   width: 2.5rem;
+   height: 2.5rem;
+   border: 0;
+   border-radius: 50%;
+   background: transparent;
+   font-size: 1.5rem;
+   cursor: pointer;
+   color: var(--text);
+}
+.po-close:hover {
+   background: color-mix(in oklab, var(--text) 6%, transparent);
+}
+.po-meta {
+   color: var(--muted);
+   font-size: var(--t-sm);
+   margin: 0 0 1.2rem;
+}
+
+.po-summary {
+   text-align: start;
+   background: var(--primary);
+   color: var(--bg-dark);
+   border-radius: var(--po-radius-md);
+   padding: 0.9rem 1rem;
+   margin-bottom: 1.2rem;
+}
+.po-summary__list {
+   margin: 0;
+   padding: 0;
+   list-style: none;
+   display: grid;
+   gap: 0.3rem;
+}
+.po-summary__item {
+   display: flex;
+   justify-content: space-between;
+   gap: 1rem;
+   font-size: var(--t-sm);
+}
+.po-summary__item--total {
+   border-top: 1px dashed color-mix(in oklab, var(--bg-dark) 30%, transparent);
+   margin-top: 0.5rem;
+   padding-top: 0.5rem;
+   font-weight: 700;
+}
+
+.po-field {
+   display: grid;
+   gap: 0.35rem;
+   margin: 0 0 1rem;
+   padding: 0;
+   border: 0;
+}
+.po-field__label,
+.po-field__legend {
+   font-size: var(--t-sm);
+   font-weight: 600;
+   padding: 0;
+}
+.po-field__legend {
+   margin-bottom: 0.5rem;
+}
+.po-field__hint {
+   font-weight: 400;
+   color: var(--muted);
+}
+.po-field__input {
+   font: 400 1rem/1.4 var(--font-body);
+   padding: 0.8rem 0.9rem;
+   border-radius: var(--po-radius-sm);
+   border: 1px solid var(--border);
+   background: var(--po-field);
+   color: var(--text);
+   width: 100%;
+}
+.po-field__input[aria-invalid='true'] {
+   border-color: var(--po-error);
+}
+.po-field__error {
+   margin: 0.35rem 0 0;
+   color: var(--po-error);
+   font-size: var(--t-sm);
+}
+.po-field__input:focus {
+   outline: 2px solid var(--primary);
+   outline-offset: 0;
+   border-color: var(--primary);
+}
+.po-field__input--multiline {
+   min-height: 4.375rem;
+   resize: vertical;
+}
+.po-row {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   column-gap: 0.8rem;
+}
+.po-row__cell {
+   grid-row: span 3;
+   grid-template-rows: subgrid;
+   align-content: start;
+}
+.po-row__label {
+   align-self: end;
+}
+
+.po-remember {
+   display: flex;
+   gap: 0.6rem;
+   align-items: flex-start;
+   margin: 0 0 1rem;
+   font-size: var(--t-sm);
+   cursor: pointer;
+}
+.po-remember__checkbox {
+   flex: none;
+   accent-color: var(--primary);
+   width: 1.1rem;
+   height: 1.1rem;
+   margin-top: 0.1rem;
+}
+.po-remember__text {
+   display: grid;
+   gap: 0.1rem;
+}
+.po-remember__hint {
+   color: var(--muted);
+}
+.po-windows {
+   display: grid;
+   grid-template-columns: repeat(3, 1fr);
+   gap: 0.5rem;
+}
+.po-window {
+   position: relative;
+   cursor: pointer;
+}
+.po-window__input {
+   position: absolute;
+   opacity: 0;
+   inset: 0;
+   margin: 0;
+   cursor: pointer;
+}
+.po-window__label {
+   display: block;
+   text-align: center;
+   font: 500 var(--t-sm)/1 var(--font-body);
+   padding: 0.8rem 0.4rem;
+   border-radius: var(--po-radius-sm);
+   border: 1px solid var(--primary);
+}
+.po-window__input:checked + .po-window__label {
+   background: var(--primary);
+   color: var(--bg-dark);
+}
+.po-window__input:focus-visible + .po-window__label {
+   outline: 2px solid var(--primary-deep);
+   outline-offset: 2px;
+}
+
+.po-visually-hidden {
+   position: absolute;
+   width: 1px;
+   height: 1px;
+   overflow: hidden;
+   clip: rect(0 0 0 0);
+   clip-path: inset(50%);
+   white-space: nowrap;
+}
+.po-footnote {
+   text-align: center;
+   font-size: var(--t-xs);
+   color: var(--muted);
+   margin: 0.8rem 0 0;
+}
+.po-footnote__link {
+   color: inherit;
+}
+.po-error {
+   background: var(--po-error-muted);
+   color: var(--po-error);
+   border-radius: var(--po-radius-sm);
+   padding: 0.7rem 0.9rem;
+   margin: 0 0 1rem;
+   font-size: var(--t-sm);
+}
+
+.po-dialog__body--done {
+   text-align: center;
+}
+.po-dialog__order-number {
+   font: 700 1.4rem/1 var(--font-display);
+   color: var(--primary-deep);
+   margin: 0.2rem 0 1rem;
+}
+
+.po-controls__step:focus-visible,
+.po-day:focus-visible,
+.po-retry:focus-visible,
+.po-button:focus-visible {
+   outline: 2px solid var(--primary-deep);
+   outline-offset: 2px;
+}
+
+@media (max-width: 40em) {
+   .po-row {
+      grid-template-columns: 1fr;
+   }
+   .po-dialog {
+      margin: auto 0 0;
+      width: 100%;
+      max-width: 100%;
+      border-radius: var(--po-radius-md) var(--po-radius-md) 0 0;
+   }
+   .po-cart {
+      gap: 0.6rem;
+      padding-left: 1rem;
+   }
+   .po-button {
+      padding: 0.75rem 1rem;
+   }
+   .po-controls__step {
+      width: 2.375rem;
+      height: 2.375rem;
+   }
+}
+@media (prefers-reduced-motion: reduce) {
+   .po-cart,
+   .po-controls__step,
+   .po-day {
+      transition: none;
+   }
+}
