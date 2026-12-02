@@ -24,12 +24,15 @@ jobs:
               node-version-file: .nvmrc
               cache: npm
          - run: npm ci
-         - run: npm run check
-         - run: npm test
-         - run: npm run build
          - name: Download PocketBase
            run: |
               curl --fail --silent --show-error --location --output pocketbase.zip \
                  "https://github.com/pocketbase/pocketbase/releases/download/v${POCKETBASE_VERSION}/pocketbase_${POCKETBASE_VERSION}_linux_amd64.zip"
               unzip -q pocketbase.zip pocketbase -d pocketbase
+         # PocketBase writes pb_data/types.d.ts on start; the hooks typecheck references it.
+         - name: Generate PocketBase JS types
+           run: ./pocketbase/pocketbase migrate history-sync
+         - run: npm run check
+         - run: npm test
+         - run: npm run build
          - run: npm run test:integration
