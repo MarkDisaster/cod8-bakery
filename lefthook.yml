@@ -1,0 +1,5 @@
+# Installed by the root `prepare` script. Skip once: `LEFTHOOK=0 git commit ...`
+pre-commit:
+   commands:
+      lint-staged:
+         run: npx lint-staged

@@ -1,0 +1,10 @@
+{
+   "extends": "../tsconfig.base.json",
+   "compilerOptions": {
+      // The tests import the CommonJS server modules; their types come from JSDoc.
+      "allowJs": true,
+      "lib": ["ES2022"],
+      "types": ["node"]
+   },
+   "include": ["**/*.ts"]
+}

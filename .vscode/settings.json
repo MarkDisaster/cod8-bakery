@@ -1,0 +1,10 @@
+{
+   "files.exclude": {
+      "pocketbase/pb_public/admin": true,
+      "pocketbase/pb_public/pre-order": true
+   },
+   "search.exclude": {
+      "pocketbase/pb_public/admin": true,
+      "pocketbase/pb_public/pre-order": true
+   }
+}

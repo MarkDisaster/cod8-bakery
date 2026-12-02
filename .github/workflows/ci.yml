@@ -1,0 +1,35 @@
+name: CI
+
+on:
+   push:
+      branches: [main]
+   pull_request:
+
+concurrency:
+   group: ci-${{ github.ref }}
+   cancel-in-progress: true
+
+env:
+   # Keep at the version the hooks are written for (README, "Spuštění lokálně").
+   POCKETBASE_VERSION: 0.40.6
+
+jobs:
+   check:
+      runs-on: ubuntu-latest
+      timeout-minutes: 10
+      steps:
+         - uses: actions/checkout@v7
+         - uses: actions/setup-node@v7
+           with:
+              node-version-file: .nvmrc
+              cache: npm
+         - run: npm ci
+         - run: npm run check
+         - run: npm test
+         - run: npm run build
+         - name: Download PocketBase
+           run: |
+              curl --fail --silent --show-error --location --output pocketbase.zip \
+                 "https://github.com/pocketbase/pocketbase/releases/download/v${POCKETBASE_VERSION}/pocketbase_${POCKETBASE_VERSION}_linux_amd64.zip"
+              unzip -q pocketbase.zip pocketbase -d pocketbase
+         - run: npm run test:integration

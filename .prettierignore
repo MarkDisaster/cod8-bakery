@@ -1,0 +1,9 @@
+node_modules/
+package-lock.json
+pocketbase/pb_data*/
+docs/
+# The bakery's original site is not ours to reformat.
+web/
+# Build output of the apps.
+dist/
+pocketbase/pb_public/
