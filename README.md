@@ -4,7 +4,8 @@ Rozšíření webu malé pekárny o objednávky pečiva předem. Lidé dnes vola
 a pekař každý večer ručně počítá, co napéct. Řešení přidává objednávky na webu a výrobní list,
 aniž by pekárna měnila to, co už používá.
 
-> Pekařství Lembas je smyšlená pekárna. Kontakty, objednávky i účty jsou testovací.
+> Pekařství Lembas je smyšlená pekárna, ale vychází ze skutečné. Výchozí stav i rozsah řešení
+> vycházejí z komunikace s klientem. Kontakty, objednávky i účty jsou testovací.
 
 ## Výchozí stav pekárny
 
@@ -150,6 +151,10 @@ Před commitem kontroluje změněné soubory lefthook (Prettier + ESLint). Na Gi
 spouští CI (`.github/workflows/ci.yml`) včetně integračních testů proti staženému PocketBase.
 
 ## Nasazení u pekárny
+
+Ukázka běží na Railway ze dvou služeb: PocketBase podle `Dockerfile` (build obou aplikací, binárka
+PocketBase s ověřeným SHA-256, data na volume `/pb/pb_data`, proměnné z `.env.example` v nastavení
+služby) a statický web ze složky `web/`.
 
 - `npm run build`; admin i modul vydává PocketBase z `pb_public/`. Na web se vloží jen blok na konci
   `index.html` (konfigurace + `…/pre-order/pre-order.css` a `…/pre-order/pre-order.js`).
