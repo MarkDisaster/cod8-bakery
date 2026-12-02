@@ -59,11 +59,13 @@ const orderEmailSubject = (number) => `Objednávka č. ${number}`;
 /**
  * @param {OrderEmailData} order
  * @param {ShopContact} shop
+ * @param {string} headerImageUrl absolute URL of the logo image; e-mail clients load nothing else
  * @returns {{ subject: string, text: string, html: string }}
  */
-const renderOrderEmail = (order, shop) => {
+const renderOrderEmail = (order, shop, headerImageUrl) => {
    const subject = `${orderEmailSubject(order.number)} — ${shop.name}`;
    const pickup = `${formatEmailDay(order.date)} mezi ${order.pickupWindowLabel} h`;
+   const thanks = 'děkujeme za objednávku, máme to zapsané.';
    const payment = 'Platíte hotově nebo kartou až při vyzvednutí — stačí říct jméno.';
    const cancel = `Kdybyste nemohli přijít, zavolejte prosím na ${shop.phone}.`;
    const retention = `Objednávku i s vaším e-mailem smažeme ${order.retentionDays} dní po vyzvednutí.`;
@@ -75,7 +77,7 @@ const renderOrderEmail = (order, shop) => {
    const text = [
       `Dobrý den, ${order.customerName},`,
       '',
-      `děkujeme, máme to zapsané. ${orderEmailSubject(order.number)}.`,
+      `${thanks} ${orderEmailSubject(order.number)}.`,
       '',
       `Vyzvednutí: ${pickup}`,
       `Kde: ${shop.name}, ${shop.address}`,
@@ -98,8 +100,9 @@ const renderOrderEmail = (order, shop) => {
 <html lang="cs">
 <body style="margin:0;padding:24px 16px;background:#fbf8f1;color:#1f2a24;font:16px/1.5 system-ui,sans-serif">
 <div style="max-width:560px;margin:0 auto">
+<p style="margin:0 0 24px;text-align:center"><img src="${escapeHtml(headerImageUrl)}" width="280" height="200" alt="${escapeHtml(shop.name)}" style="display:inline-block;border:0;max-width:100%;height:auto"></p>
 <p>Dobrý den, ${escapeHtml(order.customerName)},</p>
-<p>děkujeme, máme to zapsané.</p>
+<p>${escapeHtml(thanks)}</p>
 <p style="font-size:20px;font-weight:bold;margin:16px 0">${escapeHtml(orderEmailSubject(order.number))}</p>
 <p><strong>Vyzvednutí:</strong> ${escapeHtml(pickup)}<br><strong>Kde:</strong> ${escapeHtml(`${shop.name}, ${shop.address}`)}</p>
 <table style="width:100%;border-collapse:collapse">

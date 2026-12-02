@@ -19,6 +19,7 @@ describe('renderOrderEmail', () => {
          retentionDays: 30,
       },
       SHOP_CONTACT,
+      'https://adm.example.test/pre-order/email-header.png',
    );
 
    it('escapes what the customer typed in the HTML version', () => {
@@ -26,6 +27,13 @@ describe('renderOrderEmail', () => {
       expect(email.html).not.toContain('<b>díky</b>');
       expect(email.html).toContain('Jana &lt;script&gt;alert(1)&lt;/script&gt;');
       expect(email.html).toContain('chleba &quot;nakrájet&quot; &amp; &lt;b&gt;díky&lt;/b&gt;');
+   });
+
+   it('opens with the logo and thanks for the order', () => {
+      expect(email.html).toContain(
+         '<img src="https://adm.example.test/pre-order/email-header.png" width="280" height="200" alt="Pekařství Lembas"',
+      );
+      expect(email.text).toContain('děkujeme za objednávku, máme to zapsané.');
    });
 
    it('states the order number, pickup and total in the text version', () => {

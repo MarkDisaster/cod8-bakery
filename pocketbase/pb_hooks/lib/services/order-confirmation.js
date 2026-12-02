@@ -15,6 +15,9 @@ const { SHOP_CONTACT } = require('../domain/shop-contact.js');
 const { retentionDays } = require('./order-retention.js');
 const { resendApiKey } = require('./resend.js');
 
+/** The logo image, built from `apps/pre-order/public/` and served by this server. */
+const EMAIL_HEADER_PATH = '/pre-order/email-header.png';
+
 /**
  * @typedef {Omit<import('../domain/order-email.js').OrderEmailData, 'retentionDays'>
  *    & { email: string }} OrderConfirmation
@@ -34,6 +37,7 @@ const sendOrderConfirmation = (app, confirmation) => {
       const { subject, text, html } = renderOrderEmail(
          { ...confirmation, retentionDays: retentionDays() },
          SHOP_CONTACT,
+         `${settings.meta.appURL}${EMAIL_HEADER_PATH}`,
       );
       app.newMailClient().send(
          new MailerMessage({
