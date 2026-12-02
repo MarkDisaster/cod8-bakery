@@ -12,8 +12,6 @@ aniž by pekárna měnila to, co už používá.
 - web pekárny s objednávkou: https://lembas.marek.media
 - administrace pro personál (tablet na prodejně): https://adm.lembas.marek.media
 
-Přihlašovací údaje k administraci jsou předané zvlášť.
-
 ## Výchozí stav pekárny
 
 | Část                        | Stav                                                                                       |
