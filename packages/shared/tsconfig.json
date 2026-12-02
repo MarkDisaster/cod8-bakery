@@ -1,0 +1,9 @@
+{
+   "extends": "../../tsconfig.base.json",
+   "compilerOptions": {
+      // phone.test.ts checks the pattern against the CommonJS server module; its types come from JSDoc.
+      "allowJs": true,
+      "types": ["node"]
+   },
+   "include": ["src"]
+}
