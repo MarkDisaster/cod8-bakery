@@ -132,6 +132,10 @@ cd web && python3 -m http.server 8780
 - administrace: http://localhost:8090/admin/pickup (účet `STAFF_EMAIL` / `STAFF_PASSWORD`)
 - PocketBase dashboard: http://localhost:8090/\_/
 
+Web má adresu serveru objednávek zapsanou v `web/index.html` a ta vede na nasazenou ukázku
+(`https://adm.lembas.marek.media`). Pro lokální zkoušení ji tam na pěti místech vraťte na
+`http://127.0.0.1:8090`.
+
 Vývoj (API se přes Vite posílá na PocketBase), kontroly a testy:
 
 ```bash
