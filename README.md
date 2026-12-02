@@ -69,7 +69,8 @@ aniž by pekárna měnila to, co už používá.
 - Pokladna je zdroj pravdy pro název a cenu — pojistka objednávek: zákazník objedná za cenu,
   kterou pokladna namarkuje, a neobjedná, co se přestalo prodávat. Nová položka z pokladny čeká
   v adminu na rozhodnutí „Zobrazit na webu“ / „Nezobrazovat“.
-- Potvrzovací e-mail odchází jen s nastaveným SMTP v PocketBase; jeho selhání objednávku neruší.
+- Potvrzovací e-mail odchází přes Resend API (s `RESEND_API_KEY`), jinak přes SMTP nastavené
+  v PocketBase; bez obojího se neposílá. Jeho selhání objednávku neruší.
 
 ## Architektura a rozhodnutí
 
@@ -162,7 +163,10 @@ služby) a statický web ze složky `web/`.
 - Web musí běžet na HTTPS (`crypto.randomUUID()` vyžaduje zabezpečený kontext).
 - Za reverzní proxy nastavit v PocketBase důvěryhodnou hlavičku s IP klienta (Settings → Trusted
   proxy), jinak by rate limit sdíleli všichni návštěvníci.
-- Pro potvrzovací e-maily nastavit SMTP v PocketBase dashboardu (heslo nikdy do kódu).
+- Potvrzovací e-maily: Railway na plánech Free, Trial a Hobby blokuje odchozí SMTP, proto ukázka
+  posílá přes HTTPS API Resendu (`pb_hooks/mail.pb.js`). Stačí proměnná `RESEND_API_KEY` ve službě
+  a v PocketBase (Settings → Mail) odesílatel na doméně ověřené v Resendu. Na hostingu bez blokace
+  jde místo toho nastavit SMTP v PocketBase dashboardu. Klíč ani heslo nikdy do kódu.
 - Lhůtu mazání objednávek mění `ORDER_RETENTION_DAYS` (výchozí 30 dní); při změně upravit i text
   zásad v `ochrana-osobnich-udaju.html`, kde je lhůta napsaná.
 - Tablet: aktuální Chrome (150+) kvůli chování klávesnice v rozdělené obrazovce.

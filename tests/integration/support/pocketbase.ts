@@ -31,10 +31,18 @@ export const pragueIsoDate = (instant: Date) =>
    new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Prague' }).format(instant);
 
 /** Each test file gets its own port, so a server left over by another file cannot answer. */
-export const startPocketBase = async (port: number): Promise<TestServer> => {
+export const startPocketBase = async (
+   port: number,
+   extraEnv: Record<string, string> = {},
+): Promise<TestServer> => {
    const baseUrl = `http://127.0.0.1:${port}`;
    const dataDir = mkdtempSync(join(tmpdir(), 'bakery-integration-'));
-   const env = { ...process.env, STAFF_EMAIL: STAFF.email, STAFF_PASSWORD: STAFF.password };
+   const env = {
+      ...process.env,
+      STAFF_EMAIL: STAFF.email,
+      STAFF_PASSWORD: STAFF.password,
+      ...extraEnv,
+   };
    const args = [
       '--dir',
       dataDir,
