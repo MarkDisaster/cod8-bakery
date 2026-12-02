@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pekařství Lembas — Jindřichův Hradec</title>
-  <meta name="description" content="Pekařství Lembas — rodinné pekařství. Chléb na žitném kvasu, rohlíky z horkého plechu a koláče. Po–Pá od 7:00 do vyprodání.">
+  <meta name="description" content="Pekařství Lembas — rodinné pekařství. Chléb na žitném kvasu, rohlíky z horkého plechu a koláče. Po–Pá od 7:00 do vyprodání. Pečivo si můžete zamluvit předem.">
   <meta name="theme-color" content="#1F3A2E">
   <meta name="robots" content="noindex,nofollow">
 
@@ -12,7 +12,7 @@
   <meta property="og:site_name" content="Pekařství Lembas">
   <meta property="og:locale" content="cs_CZ">
   <meta property="og:title" content="Pekařství Lembas">
-  <meta property="og:description" content="Rodinné pekařství — chléb na žitném kvasu, pečivo a koláče.">
+  <meta property="og:description" content="Rodinné pekařství — chléb na žitném kvasu, pečivo a koláče. Pečivo si můžete zamluvit předem.">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- hero je LCP prvek — ať se načítá souběžně se stylem, ne až po něm.
@@ -303,9 +303,11 @@
 
     /* tabule — nakloněná karta jako lístek z pekárny */
     .board {
+      --board-pad: clamp(1.75rem,3.5vw,2.75rem);
+      --stamp-w: 96px; --stamp-right: -26px;
       background: var(--bg);
       border-radius: 4px;
-      padding: clamp(1.75rem,3.5vw,2.75rem);
+      padding: var(--board-pad);
       transform: rotate(-1.6deg);
       box-shadow: 0 34px 80px rgba(23,20,14,.28);
       position: relative;
@@ -323,18 +325,20 @@
       border-right: 1px solid rgba(255,255,255,.5);
     }
     .board-head {
-      display: flex; justify-content: space-between; align-items: baseline;
+      display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+      padding-right: calc(var(--stamp-w) + var(--stamp-right) - var(--board-pad));
       border-bottom: 2px solid var(--text); padding-bottom: .9rem; margin-bottom: .5rem;
     }
     .board-title {
       font-family: var(--font-display);
-      font-size: clamp(1.3rem,2.4vw,1.8rem);
+      font-size: clamp(1.2rem,2.2vw,1.375rem);
       font-weight: 900; letter-spacing: .02em; text-transform: uppercase;
     }
     .board-date {
       font-family: var(--font-script);
       font-size: clamp(1.05rem,1.8vw,1.3rem);
       color: var(--primary-deep);
+      flex: none; white-space: nowrap;
     }
     .board-row {
       display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
@@ -372,13 +376,16 @@
 
     /* razítko v rohu tabule — logo pekárny */
     .board-stamp {
-      position: absolute; top: -34px; right: -26px;
-      width: 96px; height: 120px;
+      position: absolute; top: -34px; right: var(--stamp-right);
+      width: var(--stamp-w); height: 120px;
       color: var(--primary-deep);
       transform: rotate(9deg);
       opacity: .92;
     }
-    @media (max-width: 500px) { .board-stamp { width: 74px; height: 93px; top: -26px; right: -10px; } }
+    @media (max-width: 500px) {
+      .board { --stamp-w: 74px; --stamp-right: -10px; }
+      .board-stamp { height: 93px; top: -26px; }
+    }
 
     /* ── SHARED ── */
     .label {
@@ -945,7 +952,7 @@
         </p>
         <div class="body-text rev d2">
           <p>Pečeme v malém — chléb, rohlíky, koláče a sladké pečivo. Žádné směsi ani zmražené polotovary, jen mouka, voda, sůl, kvas a čas.</p>
-          <p>Nabídka se mění podle sezóny a podle toho, co se ten den v peci daří. Co se vyprodá, to se vyprodá.</p>
+          <p>Nabídka se mění podle sezóny a podle toho, co se ten den v peci daří. Co se vyprodá, to se vyprodá — proto si můžete pečivo zamluvit předem.</p>
         </div>
         <div class="stats rev d3">
           <div class="stat">
@@ -1155,7 +1162,7 @@
     const DATA = {
       tabule: {
         datum: '',            // ISO (2026-09-04); prázdné = dnešek
-        poznamka: 'Pečivo nezamlouváme — nezlobte se ♥',
+        poznamka: 'Pečivo si můžete zamluvit předem — v Nabídce níže ♥',
         polozky: [
           { nazev: 'Chléb žitný kvas',        popis: '70 % žito · 30 % pšenice',       cena: 70 },
           { nazev: 'Babiččin štrůdl',         popis: '300 g · podle rodinného receptu', cena: 50 },
@@ -1335,5 +1342,18 @@
       window.addEventListener('pointerup', () => { down = false; strip.classList.remove('dragging'); });
     }
   </script>
+  <!-- Pre-orders: the only addition to the existing site -->
+  <!-- The module, its stylesheet and the privacy page are served by the order server
+       (PocketBase, the same origin as apiUrl), so a new version needs no change to this site. -->
+  <script type="application/json" id="pre-order-config">
+    {
+      "apiUrl": "http://127.0.0.1:8090",
+      "pickupAddress": "Pekařská 4, Jindřichův Hradec",
+      "phone": "600 000 000",
+      "privacyUrl": "http://127.0.0.1:8090/pre-order/ochrana-osobnich-udaju.html"
+    }
+  </script>
+  <link rel="stylesheet" href="http://127.0.0.1:8090/pre-order/pre-order.css">
+  <script type="module" src="http://127.0.0.1:8090/pre-order/pre-order.js"></script>
 </body>
 </html>
