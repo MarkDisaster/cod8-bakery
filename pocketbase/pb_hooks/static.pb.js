@@ -11,6 +11,9 @@
  * Handlers run in isolated contexts and cannot see top-level constants, hence the literals.
  */
 
+// The server's own address leads to the staff admin.
+routerAdd('GET', '/{$}', (e) => e.redirect(302, '/admin/'));
+
 routerAdd('GET', '/admin/{path...}', (e) => {
    const path = e.request.pathValue('path');
    // Screens have their own URLs (/admin/pickup…), so an address without a file extension
