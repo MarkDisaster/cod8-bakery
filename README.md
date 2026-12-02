@@ -162,7 +162,8 @@ služby) a statický web ze složky `web/`.
   Cache řeší `pb_hooks/static.pb.js`: soubory s otiskem v názvu na rok, ostatní s revalidací.
 - Web musí běžet na HTTPS (`crypto.randomUUID()` vyžaduje zabezpečený kontext).
 - Za reverzní proxy nastavit v PocketBase důvěryhodnou hlavičku s IP klienta (Settings → Trusted
-  proxy), jinak by rate limit sdíleli všichni návštěvníci.
+  proxy; na Railway `X-Real-IP`). Jinak by rate limit sdíleli všichni návštěvníci a živé obnovování
+  seznamu K výdeji by selhalo („Invalid realtime client“), protože proxy střídá vnitřní adresy.
 - Potvrzovací e-maily: Railway na plánech Free, Trial a Hobby blokuje odchozí SMTP, proto ukázka
   posílá přes HTTPS API Resendu (`pb_hooks/mail.pb.js`). Stačí proměnná `RESEND_API_KEY` ve službě
   a v PocketBase (Settings → Mail) odesílatel na doméně ověřené v Resendu. Na hostingu bez blokace
