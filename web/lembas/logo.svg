@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Pekařství Lembas: bochník zabalený v listu, v kruhu -->
+  <circle cx="50" cy="50" r="45" stroke-width="3"/>
+  <circle cx="50" cy="50" r="39" stroke-width="1.2"/>
+  <path d="M27 60 C 31 36, 69 36, 73 60 Z" stroke-width="3.2"/>
+  <path d="M38 50 l5 -7 M48 47 l5 -8 M58 49 l5 -7" stroke-width="2.6"/>
+  <path d="M20 63 C 34 77, 66 77, 80 63 C 66 68, 34 68, 20 63 Z" fill="#000" stroke-width="1.5"/>
+  <path d="M50 68.5 V 73.5" stroke-width="1.6"/>
+</svg>

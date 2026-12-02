@@ -1,0 +1,14 @@
+.env
+*.local
+.DS_Store
+node_modules/
+pb_data/
+pocketbase/pocketbase
+pocketbase/pb_data*/
+*.log
+docs/
+
+# Build output of the apps (vite build).
+dist/
+pocketbase/pb_public/pre-order/
+pocketbase/pb_public/admin/
